@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teste de Jogo</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      background-color: #121212;
+      color: white;
+      margin: 0;
+      padding: 20px;
+      user-select: none;
+    }
+    #area-jogo {
+      width: 100%;
+      max-width: 350px;
+      height: 350px;
+      background-color: #1e1e1e;
+      border: 2px solid #333;
+      border-radius: 12px;
+      margin: 20px auto;
+      position: relative;
+      overflow: hidden;
+    }
+    #alvo {
+      width: 55px;
+      height: 55px;
+      background-color: #00e676;
+      border-radius: 50%;
+      position: absolute;
+      top: 140px;
+      left: 140px;
+      cursor: pointer;
+    }
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      background-color: #2979ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Acerte o Alvo</h2>
+  <p>Pontos: <strong id="pontos">0</strong> | Tempo: <strong id="tempo">15</strong>s</p>
+  <button onclick="iniciarJogo()">Iniciar / Reiniciar</button>
+
+  <div id="area-jogo">
+    <div id="alvo" onclick="acertar()"></div>
+  </div>
+
+  <script>
+    let pontos = 0;
+    let tempo = 15;
+    let jogando = false;
+    let cronometro;
+
+    const alvo = document.getElementById('alvo');
+    const area = document.getElementById('area-jogo');
+
+    function iniciarJogo() {
+      pontos = 0;
+      tempo = 15;
+      jogando = true;
+      document.getElementById('pontos').innerText = pontos;
+      document.getElementById('tempo').innerText = tempo;
+      moverAlvo();
+
+      clearInterval(cronometro);
+      cronometro = setInterval(() => {
+        tempo--;
+        document.getElementById('tempo').innerText = tempo;
+        if (tempo <= 0) {
+          clearInterval(cronometro);
+          jogando = false;
+          alert('Fim de jogo! Sua pontuação: ' + pontos);
+        }
+      }, 1000);
+    }
+
+    function acertar() {
+      if (!jogando) return;
+      pontos++;
+      document.getElementById('pontos').innerText = pontos;
+      moverAlvo();
+    }
+
+    function moverAlvo() {
+      const maxX = area.clientWidth - alvo.clientWidth;
+      const maxY = area.clientHeight - alvo.clientHeight;
+      alvo.style.left = Math.floor(Math.random() * maxX) + 'px';
+      alvo.style.top = Math.floor(Math.random() * maxY) + 'px';
+    }
+  </script>
+
+</body>
+</html>
